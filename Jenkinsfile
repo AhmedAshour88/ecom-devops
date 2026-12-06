@@ -27,7 +27,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 echo 'Deploying application...'
-                sh 'docker compose up -d --no-build'
+                sh 'docker compose -p ecom-devops up -d --no-build'
             }
         }
     }
