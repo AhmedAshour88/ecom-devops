@@ -1,0 +1,39 @@
+
+services:
+
+  frontend:
+    image: ecom-frontend:latest
+    build: ./frontend
+    container_name: ecom-frontend
+    ports:
+      - "5173:80"
+    networks:
+      - ecom-network
+
+  backend:
+    image: ecom-backend:latest
+    build: ./backend
+    container_name: ecom-backend
+    ports:
+      - "5000:5000"
+    networks:
+      - ecom-network
+
+  database:
+    image: mongo:8.0
+    container_name: ecom-database
+    ports:
+      - "27017:27017"
+    volumes:
+      - ecom-database-volume:/data/db
+    networks:
+      - ecom-network
+
+volumes:
+  ecom-database-volume:
+     name: ecom-database-volume
+
+networks:
+  ecom-network:
+    driver: bridge
+    name: ecom-network 
