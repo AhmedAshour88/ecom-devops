@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Checking out source code...'
@@ -20,6 +21,13 @@ pipeline {
             steps {
                 echo 'Building backend Docker image...'
                 sh 'docker build -t ecom-backend:latest ./backend'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application...'
+                sh 'docker compose up -d --no-build'
             }
         }
     }
