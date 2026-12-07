@@ -77,10 +77,17 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Deploying application...'
-                sh 'docker compose -p ecom-devops up -d --no-build'
+                echo 'Deploying application from Docker Hub...'
+        
+                sh '''
+                    IMAGE_TAG=$BUILD_NUMBER docker compose \
+                        -p ecom-devops pull frontend backend
+        
+                    IMAGE_TAG=$BUILD_NUMBER docker compose \
+                        -p ecom-devops up -d --no-build
+                '''
             }
-        }
+}
     }
 
     post {
