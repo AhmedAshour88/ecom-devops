@@ -2,8 +2,7 @@
 services:
 
   frontend:
-    image: ecom-frontend:latest
-    build: ./frontend
+    image: ahmed3ashour/ecom-frontend:${IMAGE_TAG:-latest}
     container_name: ecom-frontend
     ports:
       - "5173:80"
@@ -11,11 +10,12 @@ services:
       - ecom-network
 
   backend:
-    image: ecom-backend:latest
-    build: ./backend
+    image: ahmed3ashour/ecom-backend:${IMAGE_TAG:-latest}
     container_name: ecom-backend
     ports:
       - "5000:5000"
+    environment:
+      MONGODB_URI: mongodb://ecom-database:27017/ecomdb
     networks:
       - ecom-network
 
@@ -31,9 +31,9 @@ services:
 
 volumes:
   ecom-database-volume:
-     name: ecom-database-volume
+    name: ecom-database-volume
 
 networks:
   ecom-network:
+    name: ecom-network
     driver: bridge
-    name: ecom-network 
