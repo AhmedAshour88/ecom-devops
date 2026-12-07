@@ -5,13 +5,14 @@ const mongoose = require('mongoose');
 
 const app = express();
 const PORT = 5000;
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://ecom-database:27017/ecomdb';
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 
 // MongoDB Connection
-mongoose.connect('mongodb://ecom-database:27017/ecomdb')
+mongoose.connect(MONGODB_URI)
   .then(() => {
     console.log('Connected to MongoDB successfully');
   })
