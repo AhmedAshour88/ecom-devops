@@ -1,0 +1,61 @@
+# Persistent Volume Claim
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ecom-database-pvc
+  namespace: ecom-devops
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+# Database Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecom-database
+  namespace: ecom-devops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ecom-database
+  template:
+    metadata:
+      labels:
+        app: ecom-database
+    spec:
+      containers:
+        - name: ecom-database
+          image: mongo:8.0
+          ports:
+            - name: database
+              containerPort: 27017
+              protocol: TCP
+          volumeMounts:
+            - name: database-storage
+              mountPath: /data/db
+      volumes:
+        - name: database-storage
+          persistentVolumeClaim:
+            claimName: ecom-database-pvc
+
+---
+# Database Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecom-database-service
+  namespace: ecom-devops
+spec:
+  selector:
+    app: ecom-database
+  ports:
+    - name: database
+      port: 27017
+      targetPort: database
+      protocol: TCP
+  type: ClusterIP

@@ -75,19 +75,29 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy to Kubernetes') {
             steps {
-                echo 'Deploying application from Docker Hub...'
-        
+                echo 'Deploying application to Kubernetes...'
+
                 sh '''
-                    IMAGE_TAG=$BUILD_NUMBER docker compose \
-                        -p ecom-devops pull frontend backend
-        
-                    IMAGE_TAG=$BUILD_NUMBER docker compose \
-                        -p ecom-devops up -d --no-build
+                    kubectl apply -f k8s/ecom-frontend.yaml
+
+                    kubectl set image deployment/ecom-frontend \
+                    ecom-frontend=ahmed3ashour/ecom-frontend:$BUILD_NUMBER \
+                    -n ecom-devops
+
+                    kubectl set image deployment/ecom-backend \
+                    ecom-backend=ahmed3ashour/ecom-backend:$BUILD_NUMBER \
+                    -n ecom-devops
+
+                    kubectl rollout status deployment/ecom-frontend \
+                    -n ecom-devops --timeout=180s
+
+                    kubectl rollout status deployment/ecom-backend \
+                    -n ecom-devops --timeout=180s
                 '''
             }
-}
+        }
     }
 
     post {

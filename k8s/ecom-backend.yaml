@@ -1,0 +1,46 @@
+
+# Backend Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecom-backend
+  namespace: ecom-devops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ecom-backend
+  template:
+    metadata:
+      labels:
+        app: ecom-backend
+    spec:
+      containers:
+        - name: ecom-backend
+          image: ahmed3ashour/ecom-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 5000
+              protocol: TCP
+          env:
+            - name: MONGODB_URI
+              value: "mongodb://ecom-database-service:27017/ecomdb"
+
+---
+# Backend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecom-backend-service
+  namespace: ecom-devops
+spec:
+  selector:
+    app: ecom-backend
+  ports:
+    - name: http
+      port: 5000
+      targetPort: http
+      protocol: TCP
+  type: ClusterIP
+
