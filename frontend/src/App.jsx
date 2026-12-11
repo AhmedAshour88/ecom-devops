@@ -29,7 +29,7 @@ function App() {
     <div className="app">
       <header className="header">
         <h1>Ecom DevOps</h1>
-        <p>Hi DEPI Discover Our Products</p>
+        <p>Hi DEPI 5 Discover Our Products</p>
       </header>
 
       <main className="products">
